@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Prank — ¡Has sido hackeado!</title>
+<style>
+  html,body { height:100%; margin:0; font-family: Inter, system-ui, sans-serif; background:#0b0b0b; color:#fff; }
+  .wrap { display:flex; align-items:center; justify-content:center; height:100%; flex-direction:column; text-align:center; padding:20px; box-sizing:border-box; }
+  .big { font-size:clamp(28px,8vw,84px); font-weight:800; letter-spacing:0.02em; color:#ff4d4d; text-transform:uppercase; }
+  .sub { margin-top:12px; font-size:clamp(14px,2.6vw,22px); color:#ffa8a8; }
+  .log { margin-top:28px; width:100%; max-width:900px; background:#071018; border-radius:8px; padding:16px; text-align:left; color:#a8f0c6; font-family:monospace; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+  .reveal { margin-top:22px; display:inline-block; padding:10px 16px; border-radius:8px; background:#fff; color:#111; text-decoration:none; font-weight:700; cursor:pointer; }
+  .hint { margin-top:10px; color:#9aaeb7; font-size:13px; }
+  @keyframes blink { 50% { opacity:0 } }
+  .cursor { display:inline-block; width:10px; background:#a8f0c6; margin-left:6px; animation: blink 1s step-end infinite; height:18px; vertical-align:bottom; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="big" id="mainText">ACCESS BREACH DETECTED</div>
+    <div class="sub" id="subText">Sistemas: <span id="sys">iniciando...</span><span class="cursor"></span></div>
+
+    <pre class="log" id="log">
+Inicializando secuencia de intrusión...
+Conectando a: 192.168.0.1
+Escaneando puertos: [■■■■■■■■■■■■■■] 100%
+Acceso: RESTRINGIDO
+Comprobando credenciales...
+        </pre>
+
+    <button class="reveal" id="revealBtn">Mostrar la broma</button>
+    <div class="hint">Consejo: !"$=)(/&%$#"$%&#"!.</div>
+  </div>
+
+<script>
+const sys = document.getElementById('sys');
+const mainText = document.getElementById('mainText');
+const subText = document.getElementById('subText');
+const log = document.getElementById('log');
+const btn = document.getElementById('revealBtn');
+
+const steps = [
+  { t: 700, action: ()=> sys.textContent = 'Firewall: BLOQUEANDO' },
+  { t: 1500, action: ()=> appendLog('Alerta: intento de escalada de privilegios...') },
+  { t: 2400, action: ()=> appendLog('Payload detectado: limpieza de rastros...') },
+  { t: 3200, action: ()=> mainText.textContent = 'SYSTEM COMPROMISED' },
+  { t: 4200, action: ()=> appendLog('Acceso root: denegado') },
+  { t: 5200, action: ()=> subText.innerHTML = 'Usuario objetivo: <strong>amigo@ejemplo.com</strong>' },
+  { t: 6500, action: revealPrank }
+];
+
+function appendLog(text){
+  log.textContent += '\n' + text;
+  log.scrollTop = log.scrollHeight;
+}
+
+function revealPrank(){
+  mainText.style.color = '#7bf77b';
+  mainText.textContent = '¡ES UNA BROMA!';
+  subText.innerHTML = 'No estás hackeado — relájate 😄';
+  appendLog('Resultado: broma completada. Respira, todo está bien.');
+  btn.textContent = 'Cerrar';
+  btn.style.background = '#7bf77b';
+  btn.style.color = '#012a01';
+}
+
+steps.forEach(s => setTimeout(s.action, s.t));
+
+btn.addEventListener('click', () => {
+  if (btn.textContent.toLowerCase().includes('mostrar')) revealPrank();
+  else window.close();
+});
+
+</script>
+</body>
+</html>
